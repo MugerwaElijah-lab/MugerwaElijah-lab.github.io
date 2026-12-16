@@ -17,7 +17,7 @@
     --glass-nav: rgba(10, 10, 10, 0.75);
     
     --accent-active: #0088ff;
-    --accent-progress: #a78bfa;
+    --accent-progress: #0088ff;
     --accent-critical: #ef4444;
   }
 
@@ -37,7 +37,7 @@
     --glass-nav: rgba(242, 242, 244, 0.8);
 
     --accent-active: #0066cc;
-    --accent-progress: #7c3aed;
+    --accent-progress: #0066cc;
     --accent-critical: #dc2626;
   }
 
