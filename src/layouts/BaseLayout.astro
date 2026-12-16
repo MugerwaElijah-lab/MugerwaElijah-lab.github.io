@@ -10,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = "Mugerwa Elijah Williams | Cybersecurity & Security Operations Analyst",
-  description = "Cybersecurity & Security Operations Analyst specializing in Threat Detection, Incident Response, and Enterprise Infrastructure Security."
+  title = "Mugerwa Elijah Williams | Security Practitioner · Red & Blue Operations",
+  description = "Cybersecurity practitioner bridging offensive (Red) and defensive (Blue) security across Threat Intelligence, Detection Engineering, DFIR, and adversary emulation."
 } = Astro.props;
 ---
 
@@ -22,6 +22,14 @@ const {
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <meta name="description" content={description} />
+
+  <!-- Open Graph / Link Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
   
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="/favicon.png" />
