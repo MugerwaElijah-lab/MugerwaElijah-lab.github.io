@@ -22,9 +22,13 @@ const renderedDocs = await Promise.all(
     return {
       doc,
       Content,
+      track: doc.data?.track ?? 'defensive',
     };
   })
 );
+
+const defensiveDocs = renderedDocs.filter((item) => item.track === 'defensive');
+const offensiveDocs = renderedDocs.filter((item) => item.track === 'offensive');
 ---
 
 <BaseLayout 
@@ -49,124 +53,299 @@ const renderedDocs = await Promise.all(
       <div class="flex items-center gap-3">
         <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-active)] animate-pulse"></span>
         <span class="text-xs font-mono font-bold uppercase tracking-[4px] text-[var(--text-muted)]">
-          DFIR &amp; Threat Intelligence Knowledge Base
+          Defensive &amp; Offensive Security Knowledge Base
         </span>
       </div>
       <h1 class="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-[var(--text-primary)] cyber-glow-text cyber-glitch" data-text="LAB DOCUMENTATION.">
         Lab Documentation.
       </h1>
       <p class="text-sm sm:text-base text-[var(--text-body)] max-w-3xl leading-relaxed">
-        Comprehensive repository of hands-on Digital Forensics, Incident Response (DFIR), and Threat Intelligence investigation reports from Hack The Box Sherlocks and enterprise security homelabs. Each report details full forensic triage steps, query structures, Indicators of Compromise (IOCs), and defensive engineering mitigations.
+        Comprehensive repository of hands-on security lab write-ups across both Defensive Security (DFIR, Threat Hunting, SOC) and Offensive Security (Penetration Testing, Active Directory, Red Team). Select a discipline below to view its documentation.
       </p>
     </div>
 
-    <!-- Standard Documentation Pipeline Grid -->
-    <div class="cyber-frame p-6 sm:p-8">
-      <div class="inline-flex items-center gap-2 font-mono text-xs font-bold text-[var(--text-muted)] uppercase tracking-widest mb-4 border border-[var(--border-frame)] px-3 py-1 bg-[var(--bg-elevated)]">
-        <span class="w-2 h-2 rounded-full bg-[var(--accent-active)] animate-pulse"></span>
-        Investigation Standards &amp; Methodology
+    <!-- Discipline Selector Cards (Defensive vs Offensive) -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Defensive Security Card / Button -->
+      <button
+        id="select-defensive-btn"
+        type="button"
+        aria-expanded="false"
+        class="track-selector cyber-frame p-6 sm:p-8 text-left transition-all cursor-pointer group hover:border-[var(--accent-active)] hover:shadow-[0_0_20px_rgba(0,136,255,0.18)]"
+      >
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-mono text-xs font-bold text-[var(--accent-active)] border border-[var(--accent-active)]/30 px-3 py-1 bg-[var(--accent-active)]/10 uppercase tracking-widest">
+            ● BLUE TEAM // DFIR
+          </span>
+          <span class="font-mono text-xs text-[var(--text-muted)] group-hover:text-[var(--accent-active)] transition-colors">
+            {defensiveDocs.length} {defensiveDocs.length === 1 ? 'Report' : 'Reports'}
+          </span>
+        </div>
+        <h2 class="text-2xl font-extrabold text-[var(--text-primary)] mb-2 uppercase tracking-tight group-hover:text-[var(--accent-active)] group-hover:[text-shadow:0_0_12px_rgba(0,136,255,0.55)] transition-all">
+          Defensive Security
+        </h2>
+        <p class="text-xs sm:text-sm text-[var(--text-body)] leading-relaxed mb-6 group-hover:text-[var(--accent-active)] group-hover:[text-shadow:0_0_8px_rgba(0,136,255,0.3)] transition-all">
+          Digital Forensics, Incident Response (DFIR), Threat Hunting, Splunk/Elastic log analysis, and HTB Sherlocks case files.
+        </p>
+        <span class="inline-flex items-center gap-2 px-4 py-2 bg-[var(--bg-elevated)] border border-[var(--border-frame)] text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] group-hover:border-[var(--accent-active)] group-hover:text-[var(--accent-active)] group-hover:[text-shadow:0_0_10px_rgba(0,136,255,0.5)] transition-all">
+          <span>View Defensive Labs</span>
+          <span class="group-hover:translate-x-1 transition-transform">➔</span>
+        </span>
+      </button>
+
+      <!-- Offensive Security Card / Button -->
+      <button
+        id="select-offensive-btn"
+        type="button"
+        aria-expanded="false"
+        class="track-selector cyber-frame p-6 sm:p-8 text-left transition-all cursor-pointer group hover:border-[var(--accent-critical)] hover:shadow-[0_0_20px_rgba(239,68,68,0.18)]"
+      >
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-mono text-xs font-bold text-[var(--accent-critical)] border border-[var(--accent-critical)]/30 px-3 py-1 bg-[var(--accent-critical)]/10 uppercase tracking-widest">
+            ● RED TEAM // PENTEST
+          </span>
+          <span class="font-mono text-xs text-[var(--text-muted)] group-hover:text-[var(--accent-critical)] transition-colors">
+            {offensiveDocs.length} {offensiveDocs.length === 1 ? 'Report' : 'Reports'}
+          </span>
+        </div>
+        <h2 class="text-2xl font-extrabold text-[var(--text-primary)] mb-2 uppercase tracking-tight group-hover:text-[var(--accent-critical)] group-hover:[text-shadow:0_0_12px_rgba(239,68,68,0.55)] transition-all">
+          Offensive Security
+        </h2>
+        <p class="text-xs sm:text-sm text-[var(--text-body)] leading-relaxed mb-6 group-hover:text-[var(--accent-critical)] group-hover:[text-shadow:0_0_8px_rgba(239,68,68,0.3)] transition-all">
+          External &amp; internal network penetration testing, Active Directory exploitation, OSINT, and PNPT lab write-ups.
+        </p>
+        <span class="inline-flex items-center gap-2 px-4 py-2 bg-[var(--bg-elevated)] border border-[var(--border-frame)] text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] group-hover:border-[var(--accent-critical)] group-hover:text-[var(--accent-critical)] group-hover:[text-shadow:0_0_10px_rgba(239,68,68,0.5)] transition-all">
+          <span>View Offensive Labs</span>
+          <span class="group-hover:translate-x-1 transition-transform">➔</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- Defensive Security Content Area (Hidden until selected) -->
+    <div id="defensive-section" class="hidden space-y-8">
+      <!-- Defensive Methodology Grid -->
+      <div class="cyber-frame p-6 sm:p-8">
+        <div class="inline-flex items-center gap-2 font-mono text-xs font-bold text-[var(--text-muted)] uppercase tracking-widest mb-4 border border-[var(--border-frame)] px-3 py-1 bg-[var(--bg-elevated)]">
+          <span class="w-2 h-2 rounded-full bg-[var(--accent-active)] animate-pulse"></span>
+          Defensive Investigation Standards &amp; Methodology
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-[var(--border-subtle)]">
+          <div class="space-y-1">
+            <span class="font-mono text-xs font-bold text-[var(--text-primary)] block">01 // Scenario &amp; Scope</span>
+            <p class="text-xs text-[var(--text-muted)]">Alert premise, triage context, and scope definition.</p>
+          </div>
+          <div class="space-y-1">
+            <span class="font-mono text-xs font-bold text-[var(--text-primary)] block">02 // Tools &amp; Environment</span>
+            <p class="text-xs text-[var(--text-muted)]">Wireshark, Volatility, Zimmerman Tools, VirusTotal, WHOIS.</p>
+          </div>
+          <div class="space-y-1">
+            <span class="font-mono text-xs font-bold text-[var(--text-primary)] block">03 // Step-by-Step Triage</span>
+            <p class="text-xs text-[var(--text-muted)]">Task analysis, header parsing, payload extraction, and queries.</p>
+          </div>
+          <div class="space-y-1">
+            <span class="font-mono text-xs font-bold text-[var(--text-primary)] block">04 // Evidence &amp; Defense</span>
+            <p class="text-xs text-[var(--text-muted)]">Extracted IOC tables, MITRE mapping, and SEG/EDR rules.</p>
+          </div>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-[var(--border-subtle)]">
-        <div class="space-y-1">
-          <span class="font-mono text-xs font-bold text-[var(--text-primary)] block">01 // Scenario &amp; Scope</span>
-          <p class="text-xs text-[var(--text-muted)]">Alert premise, triage context, and scope definition.</p>
-        </div>
-        <div class="space-y-1">
-          <span class="font-mono text-xs font-bold text-[var(--text-primary)] block">02 // Tools &amp; Environment</span>
-          <p class="text-xs text-[var(--text-muted)]">Wireshark, Volatility, Zimmerman Tools, VirusTotal, WHOIS.</p>
-        </div>
-        <div class="space-y-1">
-          <span class="font-mono text-xs font-bold text-[var(--text-primary)] block">03 // Step-by-Step Triage</span>
-          <p class="text-xs text-[var(--text-muted)]">Task analysis, header parsing, payload extraction, and queries.</p>
-        </div>
-        <div class="space-y-1">
-          <span class="font-mono text-xs font-bold text-[var(--text-primary)] block">04 // Evidence &amp; Defense</span>
-          <p class="text-xs text-[var(--text-muted)]">Extracted IOC tables, MITRE mapping, and SEG/EDR rules.</p>
-        </div>
+      <!-- Published Defensive Lab Reports List -->
+      <div class="space-y-8">
+        {defensiveDocs.length > 0 ? (
+          defensiveDocs.map(({ doc, Content }) => {
+            const title = doc.data?.title ?? doc.id;
+            const category = doc.data?.category ?? 'Security Lab';
+            const difficulty = doc.data?.difficulty ?? 'Practical';
+            const summary = doc.data?.summary ?? '';
+            const tools = doc.data?.tools ?? [];
+            const dateStr = doc.data?.date ? new Date(doc.data.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+            return (
+              <article class="lab-card cyber-frame p-6 sm:p-8 transition-all" data-lab-id={doc.id}>
+                <!-- Top Badges / Meta -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-[0.65rem] font-bold px-3 py-1 bg-[var(--bg-elevated)] border border-[var(--border-frame)] text-[var(--accent-active)] tracking-wider uppercase">
+                      {category}
+                    </span>
+                    <span class="font-mono text-[0.65rem] font-bold px-2.5 py-1 bg-[var(--accent-progress)]/10 border border-[var(--accent-progress)]/30 text-[var(--accent-progress)] tracking-wider uppercase">
+                      {difficulty}
+                    </span>
+                  </div>
+                  {dateStr && (
+                    <span class="font-mono text-xs text-[var(--text-muted)]">
+                      {dateStr}
+                    </span>
+                  )}
+                </div>
+
+                <!-- Title & Summary Toggle Area -->
+                <div class="py-5 cursor-pointer lab-toggle group" role="button" tabindex="0" aria-expanded="false">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-active)] transition-colors cyber-glitch" data-text={title}>
+                        {title}
+                      </h2>
+                      {summary && (
+                        <p class="text-sm text-[var(--text-body)] mt-2 leading-relaxed">
+                          {summary}
+                        </p>
+                      )}
+                      {tools.length > 0 && (
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                          {tools.map((t: string) => (
+                            <span class="font-mono text-[0.65rem] px-2 py-0.5 bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      class="shrink-0 p-2.5 border border-[var(--border-frame)] bg-[var(--bg-surface)] text-[var(--text-primary)] group-hover:border-[var(--text-primary)] transition-all lab-toggle-btn mt-1 cursor-pointer"
+                      aria-label="Toggle full lab writeup"
+                    >
+                      <span class="font-mono text-xs font-bold block">
+                        ▼ READ REPORT
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Expandable Report Body Content (Hidden by default) -->
+                <div class="lab-body overflow-hidden transition-all duration-500 hidden">
+                  <div class="pt-6 border-t border-[var(--border-subtle)] lab-markdown text-sm sm:text-base">
+                    <Content />
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        ) : (
+          <div class="cyber-frame p-8 text-center text-[var(--text-muted)] font-mono text-sm">
+            No defensive lab reports published yet.
+          </div>
+        )}
       </div>
     </div>
 
-    <!-- Published Lab Documentation Reports List -->
-    <div class="space-y-8">
-      {renderedDocs.length > 0 ? (
-        renderedDocs.map(({ doc, Content }, index) => {
-          const title = doc.data?.title ?? doc.id;
-          const category = doc.data?.category ?? 'Security Lab';
-          const difficulty = doc.data?.difficulty ?? 'Practical';
-          const summary = doc.data?.summary ?? '';
-          const tools = doc.data?.tools ?? [];
-          const dateStr = doc.data?.date ? new Date(doc.data.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
-          const isFirst = index === 0;
-
-          return (
-            <article class="lab-card cyber-frame p-6 sm:p-8 transition-all" data-lab-id={doc.id}>
-              <!-- Top Badges / Meta -->
-              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono text-[0.65rem] font-bold px-3 py-1 bg-[var(--bg-elevated)] border border-[var(--border-frame)] text-[var(--accent-active)] tracking-wider uppercase">
-                    {category}
-                  </span>
-                  <span class="font-mono text-[0.65rem] font-bold px-2.5 py-1 bg-[var(--accent-progress)]/10 border border-[var(--accent-progress)]/30 text-[var(--accent-progress)] tracking-wider uppercase">
-                    {difficulty}
-                  </span>
-                </div>
-                {dateStr && (
-                  <span class="font-mono text-xs text-[var(--text-muted)]">
-                    {dateStr}
-                  </span>
-                )}
-              </div>
-
-              <!-- Title & Summary Toggle Area -->
-              <div class="py-5 cursor-pointer lab-toggle group" role="button" tabindex="0" aria-expanded="false">
-                <div class="flex items-start justify-between gap-4">
-                  <div>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-active)] transition-colors cyber-glitch" data-text={title}>
-                      {title}
-                    </h2>
-                    {summary && (
-                      <p class="text-sm text-[var(--text-body)] mt-2 leading-relaxed">
-                        {summary}
-                      </p>
-                    )}
-                    {tools.length > 0 && (
-                      <div class="flex flex-wrap gap-1.5 mt-4">
-                        {tools.map((t: string) => (
-                          <span class="font-mono text-[0.65rem] px-2 py-0.5 bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-
-                  <button
-                    type="button"
-                    class="shrink-0 p-2.5 border border-[var(--border-frame)] bg-[var(--bg-surface)] text-[var(--text-primary)] group-hover:border-[var(--text-primary)] transition-all lab-toggle-btn mt-1 cursor-pointer"
-                    aria-label="Toggle full lab writeup"
-                  >
-                    <span class="font-mono text-xs font-bold block">
-                      ▼ READ REPORT
-                    </span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Expandable Report Body Content (Hidden by default) -->
-              <div class="lab-body overflow-hidden transition-all duration-500 hidden">
-                <div class="pt-6 border-t border-[var(--border-subtle)] lab-markdown text-sm sm:text-base">
-                  <Content />
-                </div>
-              </div>
-            </article>
-          );
-        })
-      ) : (
-        <div class="cyber-frame p-8 text-center text-[var(--text-muted)] font-mono text-sm">
-          No completed lab reports published yet.
+    <!-- Offensive Security Content Area (Hidden until selected) -->
+    <div id="offensive-section" class="hidden space-y-8">
+      <!-- Offensive Methodology Grid -->
+      <div class="cyber-frame p-6 sm:p-8">
+        <div class="inline-flex items-center gap-2 font-mono text-xs font-bold text-[var(--text-muted)] uppercase tracking-widest mb-4 border border-[var(--border-frame)] px-3 py-1 bg-[var(--bg-elevated)]">
+          <span class="w-2 h-2 rounded-full bg-[var(--accent-progress)] animate-pulse"></span>
+          Offensive Penetration Testing Methodology
         </div>
-      )}
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-4 border-t border-[var(--border-subtle)]">
+          <div class="space-y-1">
+            <span class="font-mono text-xs font-bold text-[var(--text-primary)] block">01 // Recon &amp; OSINT</span>
+            <p class="text-xs text-[var(--text-muted)]">Target scoping, passive intelligence, and attack surface mapping.</p>
+          </div>
+          <div class="space-y-1">
+            <span class="font-mono text-xs font-bold text-[var(--text-primary)] block">02 // Enumeration</span>
+            <p class="text-xs text-[var(--text-muted)]">Nmap, BloodHound, service discovery, and vulnerability identification.</p>
+          </div>
+          <div class="space-y-1">
+            <span class="font-mono text-xs font-bold text-[var(--text-primary)] block">03 // Exploitation &amp; AD</span>
+            <p class="text-xs text-[var(--text-muted)]">Initial access, privilege escalation, and lateral movement.</p>
+          </div>
+          <div class="space-y-1">
+            <span class="font-mono text-xs font-bold text-[var(--text-primary)] block">04 // Reporting &amp; Fixes</span>
+            <p class="text-xs text-[var(--text-muted)]">Attack path documentation, risk rating, and remediation steps.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Published Offensive Lab Reports List -->
+      <div class="space-y-8">
+        {offensiveDocs.length > 0 ? (
+          offensiveDocs.map(({ doc, Content }) => {
+            const title = doc.data?.title ?? doc.id;
+            const category = doc.data?.category ?? 'Offensive Lab';
+            const difficulty = doc.data?.difficulty ?? 'Practical';
+            const summary = doc.data?.summary ?? '';
+            const tools = doc.data?.tools ?? [];
+            const dateStr = doc.data?.date ? new Date(doc.data.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+
+            return (
+              <article class="lab-card cyber-frame p-6 sm:p-8 transition-all" data-lab-id={doc.id}>
+                <!-- Top Badges / Meta -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="font-mono text-[0.65rem] font-bold px-3 py-1 bg-[var(--bg-elevated)] border border-[var(--border-frame)] text-[var(--accent-progress)] tracking-wider uppercase">
+                      {category}
+                    </span>
+                    <span class="font-mono text-[0.65rem] font-bold px-2.5 py-1 bg-[var(--accent-active)]/10 border border-[var(--accent-active)]/30 text-[var(--accent-active)] tracking-wider uppercase">
+                      {difficulty}
+                    </span>
+                  </div>
+                  {dateStr && (
+                    <span class="font-mono text-xs text-[var(--text-muted)]">
+                      {dateStr}
+                    </span>
+                  )}
+                </div>
+
+                <!-- Title & Summary Toggle Area -->
+                <div class="py-5 cursor-pointer lab-toggle group" role="button" tabindex="0" aria-expanded="false">
+                  <div class="flex items-start justify-between gap-4">
+                    <div>
+                      <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-progress)] transition-colors cyber-glitch" data-text={title}>
+                        {title}
+                      </h2>
+                      {summary && (
+                        <p class="text-sm text-[var(--text-body)] mt-2 leading-relaxed">
+                          {summary}
+                        </p>
+                      )}
+                      {tools.length > 0 && (
+                        <div class="flex flex-wrap gap-1.5 mt-4">
+                          {tools.map((t: string) => (
+                            <span class="font-mono text-[0.65rem] px-2 py-0.5 bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      class="shrink-0 p-2.5 border border-[var(--border-frame)] bg-[var(--bg-surface)] text-[var(--text-primary)] group-hover:border-[var(--text-primary)] transition-all lab-toggle-btn mt-1 cursor-pointer"
+                      aria-label="Toggle full lab writeup"
+                    >
+                      <span class="font-mono text-xs font-bold block">
+                        ▼ READ REPORT
+                      </span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Expandable Report Body Content (Hidden by default) -->
+                <div class="lab-body overflow-hidden transition-all duration-500 hidden">
+                  <div class="pt-6 border-t border-[var(--border-subtle)] lab-markdown text-sm sm:text-base">
+                    <Content />
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        ) : (
+          <div class="cyber-frame p-8 text-center space-y-2">
+            <p class="text-sm font-mono font-bold text-[var(--text-primary)] uppercase tracking-wider">
+              Offensive Security Labs — Coming Soon
+            </p>
+            <p class="text-xs font-mono text-[var(--text-muted)]">
+              Penetration testing and PNPT lab write-ups will be published here as they are completed.
+            </p>
+          </div>
+        )}
+      </div>
     </div>
 
     <!-- Bottom Return Action -->
@@ -327,6 +506,35 @@ const renderedDocs = await Promise.all(
 </style>
 
 <script>
+  // Discipline selector (Defensive vs Offensive)
+  const defBtn = document.getElementById('select-defensive-btn');
+  const offBtn = document.getElementById('select-offensive-btn');
+  const defSection = document.getElementById('defensive-section');
+  const offSection = document.getElementById('offensive-section');
+
+  function selectTrack(track: 'defensive' | 'offensive') {
+    if (!defBtn || !offBtn || !defSection || !offSection) return;
+
+    if (track === 'defensive') {
+      defSection.classList.remove('hidden');
+      offSection.classList.add('hidden');
+      defBtn.classList.add('border-[var(--accent-active)]');
+      offBtn.classList.remove('border-[var(--accent-critical)]');
+      defBtn.setAttribute('aria-expanded', 'true');
+      offBtn.setAttribute('aria-expanded', 'false');
+    } else {
+      offSection.classList.remove('hidden');
+      defSection.classList.add('hidden');
+      offBtn.classList.add('border-[var(--accent-critical)]');
+      defBtn.classList.remove('border-[var(--accent-active)]');
+      offBtn.setAttribute('aria-expanded', 'true');
+      defBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+
+  defBtn?.addEventListener('click', () => selectTrack('defensive'));
+  offBtn?.addEventListener('click', () => selectTrack('offensive'));
+
   // Lab report accordion toggle behavior
   document.querySelectorAll('.lab-card').forEach((card) => {
     const toggle = card.querySelector('.lab-toggle');

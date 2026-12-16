@@ -22,6 +22,7 @@ const investigations = defineCollection({
     summary: z.string().optional(),
     tools: z.array(z.string()).optional(),
     published: z.boolean().optional(),
+    track: z.enum(['defensive', 'offensive']).optional(),
   }).optional(),
 });
 

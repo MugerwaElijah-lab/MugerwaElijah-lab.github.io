@@ -4,12 +4,12 @@
 <section id="certificates" class="py-24 max-w-[1200px] mx-auto px-6 sm:px-12">
   <div class="mb-12 reveal">
     <span class="text-xs font-mono font-bold uppercase tracking-[4px] text-[var(--text-muted)]">
-      Simple Certificates & Credentials
+      Certifications
     </span>
   </div>
 
-  <!-- Vault Tiles Grid (Clickable for Lightbox) -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-16 reveal reveal-d1">
+  <!-- Major Certifications Grid (Clickable for Lightbox) -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 mb-8 reveal reveal-d1">
     
     <!-- Security Blue Team BTL1 -->
     <div class="vault-tile cyber-frame p-6 cursor-pointer border border-[var(--text-primary)]/50" data-lightbox="btl1">
@@ -26,6 +26,24 @@
       <p class="text-xs text-[var(--text-body)] leading-relaxed mb-4">Validates foundational knowledge in security principles, incident response, access controls, and network security.</p>
       <span class="text-[0.65rem] font-mono text-[var(--text-muted)] block">Click for Details ➔</span>
     </div>
+
+  </div>
+
+  <!-- Toggle Button for Other Credentials -->
+  <div class="mb-6 reveal reveal-d2">
+    <button
+      id="toggle-other-certs"
+      type="button"
+      aria-expanded="false"
+      class="inline-flex items-center gap-2 px-4 py-2 border border-[var(--border-frame)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[var(--text-primary)] text-xs font-mono font-bold uppercase tracking-wider transition-all cursor-pointer"
+    >
+      <span id="toggle-other-certs-label">Others</span>
+      <span id="toggle-other-certs-icon">▾</span>
+    </button>
+  </div>
+
+  <!-- Other Credentials Grid (Hidden by default) -->
+  <div id="other-certs-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
 
     <!-- AI Security University -->
     <div class="vault-tile cyber-frame p-6 cursor-pointer" data-lightbox="aisec">
@@ -124,59 +142,25 @@
     </div>
 
   </div>
-
-  <!-- Direct PDF Verification Links (Trophies Grid) -->
-  <div class="border-t border-[var(--border-frame)] pt-12 reveal reveal-d2">
-    <h4 class="font-mono text-xs font-bold text-[var(--text-muted)] uppercase tracking-[3px] mb-6">
-      Verified Certificate Documents (PDF)
-    </h4>
-
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 text-xs font-mono">
-      <a href="/Blue-Team-Level-1-BTL1-Certification.pdf" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-primary)] hover:text-[var(--accent-active)] hover:border-[var(--accent-active)] transition-colors truncate font-bold border-[var(--text-primary)]/40">
-        📄 BTL1_Certification.pdf
-      </a>
-      <a href="CC_course conclusion.pdf" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-body)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors truncate">
-        📄 ISC2_CC.pdf
-      </a>
-      <a href="CISCO Network_Support_and_Security_certificate_.pdf" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-body)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors truncate">
-        📄 Cisco_Network_Security.pdf
-      </a>
-      <a href="OSWAP_ICIP.png" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-body)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors truncate">
-        🖼️ OPSWAT_ICIP.png
-      </a>
-      <a href="AI-Security and Governance-Certification-Securiti-Education.pdf" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-body)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors truncate">
-        📄 Securiti_AI_Gov.pdf
-      </a>
-      <a href="Microsoft SOC foundations.pdf" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-body)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors truncate">
-        📄 Microsoft_SOC.pdf
-      </a>
-      <a href="AWS AI Practioner challenge.pdf" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-body)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors truncate">
-        📄 AWS_AI_Practitioner.pdf
-      </a>
-      <a href="Delottie Australia Internship_completion_certificate.pdf" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-body)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors truncate">
-        📄 Deloitte_Cyber.pdf
-      </a>
-      <a href="MasterCard Virtual Job simulation completion_certificate.pdf" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-body)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors truncate">
-        📄 Mastercard_Cyber.pdf
-      </a>
-      <a href="DLA Piper Data Privacy job Simulation.pdf" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-body)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors truncate">
-        📄 DLA_Piper_Privacy.pdf
-      </a>
-      <a href="AIG_Cybersecurity job Simulation.pdf" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-body)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors truncate">
-        📄 AIG_Threat_Analysis.pdf
-      </a>
-      <a href="PwC_Security Consulting Simulation.pdf" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-body)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors truncate">
-        📄 PwC_Security_Risk.pdf
-      </a>
-      <a href="/Common Wealth Bank.pdf" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-body)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors truncate">
-        📄 Commonwealth_Bank.pdf
-      </a>
-      <a href="/Palo Alto Networks Security Fundermentals.pdf" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-body)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors truncate">
-        📄 Palo_Alto_Security.pdf
-      </a>
-      <a href="/Introduction-to-AI-Security-Certificate.pdf" target="_blank" rel="noopener" class="cyber-frame p-3 block text-[var(--text-body)] hover:text-[var(--text-primary)] hover:border-[var(--text-primary)] transition-colors truncate">
-        📄 AI_Security_Intro.pdf
-      </a>
-    </div>
-  </div>
 </section>
+
+<script>
+  const toggleBtn = document.getElementById('toggle-other-certs');
+  const otherGrid = document.getElementById('other-certs-grid');
+  const toggleIcon = document.getElementById('toggle-other-certs-icon');
+
+  if (toggleBtn && otherGrid && toggleIcon) {
+    toggleBtn.addEventListener('click', () => {
+      const isHidden = otherGrid.classList.contains('hidden');
+      if (isHidden) {
+        otherGrid.classList.remove('hidden');
+        toggleIcon.textContent = '▴';
+        toggleBtn.setAttribute('aria-expanded', 'true');
+      } else {
+        otherGrid.classList.add('hidden');
+        toggleIcon.textContent = '▾';
+        toggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+</script>
