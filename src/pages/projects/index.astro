@@ -1,0 +1,136 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Projects & Builds | Mugerwa Elijah Williams"
+  description="Hands-on, goal-oriented cybersecurity builds and research documented using the STAR methodology."
+>
+  <div class="pt-24 pb-20 sm:py-28 max-w-[1100px] mx-auto px-3 sm:px-12 space-y-8 sm:space-y-12">
+
+    <!-- Top Navigation / Breadcrumbs -->
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <a href="/#projects" class="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--text-muted)] hover:text-[var(--accent-active)] transition-colors">
+        <span>←</span> Back to Portfolio
+      </a>
+
+      <span class="font-mono text-xs text-[var(--text-muted)] border border-[var(--border-subtle)] px-3 py-1 bg-[var(--bg-elevated)]">
+        <strong class="text-[var(--accent-active)]">2</strong> Projects Published
+      </span>
+    </div>
+
+    <!-- Main Header -->
+    <div class="cyber-frame p-5 sm:p-10 space-y-4">
+      <div class="flex items-center gap-3">
+        <span class="w-2.5 h-2.5 rounded-full bg-[var(--accent-active)] animate-pulse"></span>
+        <span class="text-xs font-mono font-bold uppercase tracking-[4px] text-[var(--text-muted)]">
+          Featured Projects &amp; Research
+        </span>
+      </div>
+      <h1 class="text-3xl sm:text-4xl md:text-5xl font-black uppercase tracking-tight text-[var(--text-primary)] cyber-glow-text cyber-glitch" data-text="PROJECTS.">
+        Projects.
+      </h1>
+      <p class="text-sm sm:text-base text-[var(--text-body)] max-w-3xl leading-relaxed">
+        Hands-on, goal-oriented builds applying theoretical knowledge to solve a realistic problem, test a system, or produce a concrete deliverable. Documented in STAR format.
+      </p>
+    </div>
+
+    <!-- Projects List -->
+    <div class="space-y-8 sm:space-y-12">
+
+      <!-- Project 1: VULN-INTELLIGEN -->
+      <article class="cyber-frame p-4 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+          <div>
+            <span class="font-mono text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider block mb-1">Final-Year Research Project</span>
+            <h2 class="text-xl sm:text-3xl font-black text-[var(--text-primary)] uppercase tracking-tight cyber-glitch" data-text="VULN-INTELLIGEN">VULN-INTELLIGEN</h2>
+          </div>
+
+          <p class="text-sm text-[var(--text-body)] leading-relaxed">
+            AI-augmented vulnerability triage and intelligence pipeline transitioning from static CVSS base scores to localized tactical priority scoring.
+          </p>
+
+          <div class="pl-3 sm:pl-4 border-l-2 border-[var(--text-primary)] space-y-3 font-mono text-xs text-[var(--text-body)]">
+            <div><strong class="text-[var(--text-primary)] uppercase tracking-wider block sm:inline mr-2">Situation:</strong> Static CVSS base scores lack infrastructure context, leaving SOC teams overwhelmed with alert fatigue and unprioritized vulnerabilities.</div>
+            <div><strong class="text-[var(--text-primary)] uppercase tracking-wider block sm:inline mr-2">Task:</strong> Build an AI-driven triage system to classify CVEs and calculate localized tactical priority tailored to specific enterprise environments.</div>
+            <div><strong class="text-[var(--text-primary)] uppercase tracking-wider block sm:inline mr-2">Action:</strong> Integrated a DistilBERT inference engine with NVD, CISA KEV, and MITRE ATT&amp;CK, automating executive PDF briefs and mitigation playbooks.</div>
+            <div><strong class="text-[var(--text-primary)] uppercase tracking-wider block sm:inline mr-2">Result:</strong> Produced a production-ready vulnerability intelligence blueprint that cuts triage decision time and surfaces actionable remediation.</div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            {["Python", "DistilBERT", "NVD / CISA KEV", "MITRE ATT&CK", "NLP"].map(tag => (
+              <span class="font-mono text-[0.65rem] px-2.5 py-1 bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)] uppercase tracking-wide">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <div>
+            <a href="/reports/Final Year Project Report.pdf" target="_blank" rel="noopener" class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 bg-[var(--text-primary)] text-[var(--bg-canvas)] text-xs font-bold uppercase tracking-wider hover:scale-[1.02] transition-transform shadow-md">
+              View Report ➔
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative rounded-lg overflow-hidden border border-[var(--border-frame)] bg-[var(--bg-elevated)] group">
+            <img src="/vuln-project preview.png" alt="VULN-INTELLIGEN Preview" class="w-full h-auto object-cover cursor-pointer project-preview transition-transform duration-500 group-hover:scale-105" />
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2: C.A.S.P.E.R. -->
+      <article class="cyber-frame p-4 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center">
+        <div class="lg:col-span-7 space-y-5 sm:space-y-6">
+          <div>
+            <span class="font-mono text-xs font-bold text-[var(--text-muted)] uppercase tracking-wider block mb-1">Personal Security &amp; Knowledge AI</span>
+            <h2 class="text-xl sm:text-3xl font-black text-[var(--text-primary)] uppercase tracking-tight cyber-glitch" data-text="C.A.S.P.E.R.">C.A.S.P.E.R.</h2>
+          </div>
+
+          <p class="text-sm text-[var(--text-body)] leading-relaxed">
+            Central Assistant for Strategic Priorities &amp; Expert Response - A fully local, voice-controlled AI orchestration layer for semantic knowledge management.
+          </p>
+
+          <div class="pl-3 sm:pl-4 border-l-2 border-[var(--text-primary)] space-y-3 font-mono text-xs text-[var(--text-body)]">
+            <div><strong class="text-[var(--text-primary)] uppercase tracking-wider block sm:inline mr-2">Situation:</strong> Obsidian vault grew into a dense, unstructured knowledge base requiring semantic retrieval without cloud APIs.</div>
+            <div><strong class="text-[var(--text-primary)] uppercase tracking-wider block sm:inline mr-2">Task:</strong> Build a fully local, voice-controlled AI assistant for RAG search, interlinked note creation, and automated morning briefs.</div>
+            <div><strong class="text-[var(--text-primary)] uppercase tracking-wider block sm:inline mr-2">Action:</strong> Designed a Flask bridge connecting Ollama and Langflow; integrated Open WebUI tools and Twilio WhatsApp gateway via ngrok.</div>
+            <div><strong class="text-[var(--text-primary)] uppercase tracking-wider block sm:inline mr-2">Result:</strong> A $0/month local assistant with zero data leaks, enabling note creation in under 3 minutes.</div>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            {["Python", "Flask", "Ollama", "RAG", "REST API"].map(tag => (
+              <span class="font-mono text-[0.65rem] px-2.5 py-1 bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)] uppercase tracking-wide">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          <div>
+            <a href="/reports/casper" class="w-full sm:w-auto inline-flex items-center justify-center px-5 py-2.5 bg-[var(--text-primary)] text-[var(--bg-canvas)] text-xs font-bold uppercase tracking-wider hover:scale-[1.02] transition-transform shadow-md">
+              View Report ➔
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative rounded-lg overflow-hidden border border-[var(--border-frame)] bg-[var(--bg-elevated)] group">
+            <img src="/C.A.S.P.E.R.png" alt="C.A.S.P.E.R. Preview" class="w-full h-auto object-cover cursor-pointer project-preview transition-transform duration-500 group-hover:scale-105" />
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Bottom Return Action -->
+    <div class="pt-8 border-t border-[var(--border-subtle)] flex flex-wrap items-center justify-between gap-4">
+      <a href="/#projects" class="inline-block px-5 py-2.5 bg-[var(--text-primary)] text-[var(--bg-canvas)] text-xs font-mono font-bold uppercase tracking-wider hover:scale-[1.02] transition-transform shadow-md">
+        ← Return to Portfolio
+      </a>
+      <span class="text-xs font-mono text-[var(--text-muted)]">
+        Mugerwa Elijah Williams · Builds &amp; Research
+      </span>
+    </div>
+
+  </div>
+</BaseLayout>
