@@ -6,6 +6,9 @@ let entries = [];
 try {
   entries = await getCollection('journal');
   entries.sort((a, b) => {
+    const dateA = a.data.date ? new Date(a.data.date).getTime() : 0;
+    const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
+    if (dateB !== dateA) return dateB - dateA;
     const weekA = a.data.week ?? 0;
     const weekB = b.data.week ?? 0;
     return weekB - weekA;
@@ -14,16 +17,31 @@ try {
   console.warn('Could not load journal entries:', e);
 }
 
-// Render each entry's content
+// Render each entry's content with its year
 const renderedEntries = await Promise.all(
   entries.map(async (entry) => {
     const { Content } = await render(entry);
+    const year = entry.data.date ? new Date(entry.data.date).getFullYear() : 2026;
     return {
       entry,
       Content,
+      year,
     };
   })
 );
+
+const yearGroups = [
+  {
+    year: 2027,
+    label: 'Current Year',
+    items: renderedEntries.filter((item) => item.year === 2027),
+  },
+  {
+    year: 2026,
+    label: 'Archive',
+    items: renderedEntries.filter((item) => item.year === 2026),
+  },
+];
 ---
 
 <BaseLayout 
@@ -55,76 +73,107 @@ const renderedEntries = await Promise.all(
         Weekly Log Archive.
       </h1>
       <p class="text-sm sm:text-base text-[var(--text-body)] max-w-3xl leading-relaxed">
-        Chronological archive of weekly technical progress, practical homelab exercises, challenges overcome, and key takeaways across cybersecurity operations and research.
+        A summary of what I worked on, Key Takeaways, Challenges and Friction, and looking ahead.
       </p>
     </div>
 
-    <!-- All Weekly Journal Cards List -->
-    <div class="space-y-6">
-      {renderedEntries.length > 0 ? (
-        renderedEntries.map(({ entry, Content }, index) => {
-          const weekNum = entry.data.week ?? (renderedEntries.length - index);
-          const title = entry.data.title ?? `Weekly Progress Log — Week ${weekNum}`;
-          const startDate = entry.data.startDate ?? (entry.data.date ? new Date(entry.data.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Current Week');
-          const summary = entry.data.summary ?? '';
-          const isLatest = index === 0;
+    <!-- Yearly Journal Sections (2027 & 2026) -->
+    <div class="space-y-8">
+      {yearGroups.map((group) => (
+        <section class="year-section" data-year={group.year}>
+          <!-- Year Toggle (Engrained on page, no box) -->
+          <button
+            type="button"
+            class="year-toggle w-full py-4 border-b border-[var(--border-subtle)] flex items-center justify-between gap-4 text-left cursor-pointer group transition-colors"
+            aria-expanded="false"
+          >
+            <div class="flex items-baseline gap-4">
+              <span class="text-3xl sm:text-4xl font-black tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-active)] transition-colors cyber-glow-text">
+                {group.year}
+              </span>
+              <span class="font-mono text-xs text-[var(--text-muted)]">
+                {group.items.length} {group.items.length === 1 ? 'entry' : 'entries'}
+              </span>
+            </div>
+            <span class="year-chevron font-mono text-base text-[var(--text-muted)] group-hover:text-[var(--text-primary)] transition-all duration-300">
+              ⌄
+            </span>
+          </button>
 
-          return (
-            <article class="journal-card cyber-frame p-6 sm:p-8 transition-all" data-week={weekNum}>
-              <!-- Top Header / Bar -->
-              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
-                <div class="flex items-center gap-3">
-                  <span class="font-mono text-xs font-bold px-3 py-1 bg-[var(--bg-elevated)] border border-[var(--border-frame)] text-[var(--accent-active)] tracking-wider">
-                    WEEK {String(weekNum).padStart(2, '0')}
-                  </span>
-                  <span class="font-mono text-xs text-[var(--text-muted)]">
-                    {startDate}
-                  </span>
-                </div>
-                <span class="font-mono text-[0.65rem] uppercase tracking-widest text-[var(--accent-progress)] px-2.5 py-0.5 border border-[var(--accent-progress)]/30 bg-[var(--accent-progress)]/10">
-                  {isLatest ? "LATEST ENTRY" : "ARCHIVED LOG"}
-                </span>
-              </div>
+          <!-- Year Entries Container (Collapsed by default) -->
+          <div class="year-body hidden pt-6 space-y-6">
+            {group.items.length > 0 ? (
+              group.items.map(({ entry, Content }, index) => {
+                const weekNum = entry.data.week ?? (group.items.length - index);
+                const title = entry.data.title ?? `Weekly Progress Log - Week ${weekNum}`;
+                const startDate = entry.data.startDate ?? (entry.data.date ? new Date(entry.data.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Current Week');
+                const summary = entry.data.summary ?? '';
+                const isLatest = group.year === 2027 && index === 0;
 
-              <!-- Title & Summary -->
-              <div class="py-4 cursor-pointer journal-toggle group" role="button" tabindex="0" aria-expanded="false">
-                <div class="flex items-start justify-between gap-4">
-                  <div>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-active)] transition-colors cyber-glitch" data-text={title}>
-                      {title}
-                    </h2>
-                    {summary && (
-                      <p class="text-sm text-[var(--text-body)] mt-2 leading-relaxed">
-                        {summary}
-                      </p>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    class="shrink-0 p-2.5 border border-[var(--border-frame)] bg-[var(--bg-surface)] text-[var(--text-primary)] group-hover:border-[var(--text-primary)] transition-all toggle-icon mt-1 cursor-pointer"
-                    aria-label="Toggle journal details"
-                  >
-                    <span class="font-mono text-xs font-bold block transition-transform duration-300">
-                      ▼ READ
-                    </span>
-                  </button>
-                </div>
-              </div>
+                return (
+                  <article class="journal-card cyber-frame p-6 sm:p-8 transition-all" data-week={weekNum}>
+                    <!-- Top Header / Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
+                      <div class="flex items-center gap-3">
+                        <span class="font-mono text-xs font-bold px-3 py-1 bg-[var(--bg-elevated)] border border-[var(--border-frame)] text-[var(--accent-active)] tracking-wider">
+                          WEEK {String(weekNum).padStart(2, '0')}
+                        </span>
+                        <span class="font-mono text-xs text-[var(--text-muted)]">
+                          {startDate}
+                        </span>
+                      </div>
+                      <span class="font-mono text-[0.65rem] uppercase tracking-widest text-[var(--accent-progress)] px-2.5 py-0.5 border border-[var(--accent-progress)]/30 bg-[var(--accent-progress)]/10">
+                        {isLatest ? "LATEST ENTRY" : `${group.year} LOG`}
+                      </span>
+                    </div>
 
-              <!-- Expandable Body Content (Hidden by default) -->
-              <div class="journal-body overflow-hidden transition-all duration-500 hidden">
-                <div class="pt-6 border-t border-[var(--border-subtle)] journal-markdown text-sm sm:text-base">
-                  <Content />
-                </div>
+                    <!-- Title & Summary -->
+                    <div class="py-4 cursor-pointer journal-toggle group" role="button" tabindex="0" aria-expanded="false">
+                      <div class="flex items-start justify-between gap-4">
+                        <div>
+                          <h2 class="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)] group-hover:text-[var(--accent-active)] transition-colors cyber-glitch" data-text={title}>
+                            {title}
+                          </h2>
+                          {summary && (
+                            <p class="text-sm text-[var(--text-body)] mt-2 leading-relaxed">
+                              {summary}
+                            </p>
+                          )}
+                        </div>
+                        <button
+                          type="button"
+                          class="shrink-0 p-2.5 border border-[var(--border-frame)] bg-[var(--bg-surface)] text-[var(--text-primary)] group-hover:border-[var(--text-primary)] transition-all toggle-icon mt-1 cursor-pointer"
+                          aria-label="Toggle journal details"
+                        >
+                          <span class="font-mono text-xs font-bold block transition-transform duration-300">
+                            ▼ READ
+                          </span>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Expandable Body Content (Hidden by default) -->
+                    <div class="journal-body overflow-hidden transition-all duration-500 hidden">
+                      <div class="pt-6 border-t border-[var(--border-subtle)] journal-markdown text-sm sm:text-base">
+                        <Content />
+                      </div>
+                    </div>
+                  </article>
+                );
+              })
+            ) : (
+              <div class="cyber-frame p-8 text-center space-y-2">
+                <p class="text-sm font-mono font-bold text-[var(--text-primary)] uppercase tracking-wider">
+                  {group.year} Weekly Logs - Coming Soon
+                </p>
+                <p class="text-xs font-mono text-[var(--text-muted)]">
+                  Weekly progress logs for {group.year} will appear here as they are published.
+                </p>
               </div>
-            </article>
-          );
-        })
-      ) : (
-        <div class="cyber-frame p-8 text-center text-[var(--text-muted)] font-mono text-sm">
-          No journal logs published yet. Check back soon!
-        </div>
-      )}
+            )}
+          </div>
+        </section>
+      ))}
     </div>
 
     <!-- Bottom Return Action -->
@@ -229,7 +278,29 @@ const renderedEntries = await Promise.all(
 </style>
 
 <script>
-  // Accordion toggle behavior
+  // Year accordion toggle behavior (2027 / 2026)
+  document.querySelectorAll('.year-section').forEach((section) => {
+    const toggle = section.querySelector('.year-toggle');
+    const body = section.querySelector('.year-body');
+    const chevron = section.querySelector('.year-chevron');
+
+    if (toggle && body && chevron) {
+      toggle.addEventListener('click', () => {
+        const isHidden = body.classList.contains('hidden');
+        if (isHidden) {
+          body.classList.remove('hidden');
+          chevron.textContent = '⌃';
+          toggle.setAttribute('aria-expanded', 'true');
+        } else {
+          body.classList.add('hidden');
+          chevron.textContent = '⌄';
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  });
+
+  // Accordion toggle behavior for individual log cards
   document.querySelectorAll('.journal-card').forEach((card) => {
     const toggle = card.querySelector('.journal-toggle');
     const body = card.querySelector('.journal-body');

@@ -5,6 +5,9 @@ let entries = [];
 try {
   entries = await getCollection('journal');
   entries.sort((a, b) => {
+    const dateA = a.data.date ? new Date(a.data.date).getTime() : 0;
+    const dateB = b.data.date ? new Date(b.data.date).getTime() : 0;
+    if (dateB !== dateA) return dateB - dateA;
     const weekA = a.data.week ?? 0;
     const weekB = b.data.week ?? 0;
     return weekB - weekA;
@@ -13,19 +16,27 @@ try {
   console.warn('Could not load journal entries:', e);
 }
 
-// Total count of entries for button count
+const getEntryYear = (entry: any) => {
+  if (entry?.data?.date) return new Date(entry.data.date).getFullYear();
+  return 2026;
+};
+
+const entries2027 = entries.filter((e) => getEntryYear(e) === 2027);
+const entries2026 = entries.filter((e) => getEntryYear(e) === 2026);
+
+// Total count of entries for archive button
 const totalLogs = entries.length;
 
-// Render ONLY the most recent entry for the homepage
-const latestEntry = entries[0];
+// Render ONLY the most recent 2027 entry for the homepage (if any exist yet)
+const latestEntry = entries2027[0];
 let LatestContent = null;
 if (latestEntry) {
   const rendered = await render(latestEntry);
   LatestContent = rendered.Content;
 }
 
-const weekNum = latestEntry?.data.week ?? totalLogs;
-const title = latestEntry?.data.title ?? `Weekly Progress Log — Week ${weekNum}`;
+const weekNum = latestEntry?.data.week ?? 1;
+const title = latestEntry?.data.title ?? `Weekly Progress Log - Week ${weekNum}`;
 const startDate = latestEntry?.data.startDate ?? (latestEntry?.data.date ? new Date(latestEntry.data.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) : 'Current Week');
 const summary = latestEntry?.data.summary ?? '';
 ---
@@ -46,9 +57,9 @@ const summary = latestEntry?.data.summary ?? '';
     </p>
   </div>
 
-  {latestEntry && LatestContent ? (
-    <div class="space-y-6">
-      <!-- Most Recent Weekly Log Entry Card -->
+  <div class="space-y-6">
+    {latestEntry && LatestContent ? (
+      <!-- Most Recent 2027 Weekly Log Entry Card -->
       <article class="journal-card cyber-frame p-6 sm:p-8 reveal reveal-d1 transition-all" data-week={weekNum}>
         <!-- Top Header / Bar -->
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
@@ -97,32 +108,53 @@ const summary = latestEntry?.data.summary ?? '';
           </div>
         </div>
       </article>
-
-      <!-- Bottom Navigation CTA for Previous Weeks -->
-      <div class="cyber-frame p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 reveal reveal-d2">
-        <div>
-          <h4 class="font-mono text-sm font-bold text-[var(--text-primary)] uppercase tracking-wider">
-            Previous Weekly Logs Archive ({totalLogs} Total)
-          </h4>
-          <p class="text-xs text-[var(--text-muted)] font-mono mt-1">
-            Browse complete week-by-week progress chronicles, technical milestones, and key takeaways.
+    ) : (
+      <!-- 2027 Logs Coming Soon Banner -->
+      <div class="cyber-frame p-6 sm:p-8 reveal reveal-d1">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border-subtle)]">
+          <div class="flex items-center gap-3">
+            <span class="font-mono text-xs font-bold px-3 py-1 bg-[var(--bg-elevated)] border border-[var(--border-frame)] text-[var(--accent-active)] tracking-wider">
+              2027
+            </span>
+            <span class="font-mono text-xs text-[var(--text-muted)]">
+              Current Year Log
+            </span>
+          </div>
+          <span class="font-mono text-[0.65rem] uppercase tracking-widest text-[var(--accent-progress)] px-2.5 py-0.5 border border-[var(--accent-progress)]/30 bg-[var(--accent-progress)]/10 font-bold">
+            ● COMING SOON
+          </span>
+        </div>
+        <div class="pt-5 space-y-2">
+          <h3 class="text-xl sm:text-2xl font-extrabold text-[var(--text-primary)]">
+            2027 Weekly Logs - Coming Soon
+          </h3>
+          <p class="text-sm text-[var(--text-body)] leading-relaxed">
+            New weekly progress logs for 2027 will appear here automatically as they are published. All 2026 logs are archived below.
           </p>
         </div>
-
-        <a 
-          href="/journal" 
-          class="inline-flex items-center gap-3 px-6 py-3 bg-[var(--text-primary)] text-[var(--bg-canvas)] text-xs font-mono font-bold uppercase tracking-wider hover:scale-[1.02] transition-all shadow-md shrink-0 group"
-        >
-          <span>View Previous Weeks Archive</span>
-          <span class="group-hover:translate-x-1 transition-transform">➔</span>
-        </a>
       </div>
+    )}
+
+    <!-- Bottom Navigation CTA for Yearly Archives -->
+    <div class="cyber-frame p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 reveal reveal-d2">
+      <div>
+        <h4 class="font-mono text-sm font-bold text-[var(--text-primary)] uppercase tracking-wider">
+          Weekly Logs Archive
+        </h4>
+        <p class="text-xs text-[var(--text-muted)] font-mono mt-1">
+          Browse complete week-by-week progress chronicles, learning activities and key takeaways.
+        </p>
+      </div>
+
+      <a 
+        href="/journal" 
+        class="inline-flex items-center gap-3 px-6 py-3 bg-[var(--text-primary)] text-[var(--bg-canvas)] text-xs font-mono font-bold uppercase tracking-wider hover:scale-[1.02] transition-all shadow-md shrink-0 group"
+      >
+        <span>View Logs</span>
+        <span class="group-hover:translate-x-1 transition-transform">➔</span>
+      </a>
     </div>
-  ) : (
-    <div class="cyber-frame p-8 text-center text-[var(--text-muted)] font-mono text-sm">
-      No journal logs published yet. Check back soon!
-    </div>
-  )}
+  </div>
 </section>
 
 <style is:global>
